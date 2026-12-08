@@ -96,6 +96,15 @@ select {
   margin-top: 28px;
 }
 
+.ad-slot--top {
+  min-height: 90px;
+  border: 0;
+}
+
+.ad-slot--top .adsbygoogle {
+  width: 100%;
+}
+
 .ad-slot__size {
   color: #47443d;
   letter-spacing: 0.08em;

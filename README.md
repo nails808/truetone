@@ -42,11 +42,13 @@ TRUETONE is a static site. Build it with `npm run build` and deploy `dist/` to a
 
 The host must serve `index.html` as the fallback for application routes such as `/processing` (SPA history fallback). Serve the production site over HTTPS to support modern browser APIs and secure contexts.
 
-## Advertising placeholders
+## Advertising
 
-The top banner (AdSense) and bottom banner (Monetag) are **visual placeholders only**. No ad provider scripts, ad requests, or rewarded-video playback are currently integrated. The processing-page video placeholder does not play and never blocks processing or downloads.
+The top responsive banner is configured for Google AdSense publisher `ca-pub-3076317042249923`, ad slot `7064928067`. The publisher script is loaded in the document head, and `public/ads.txt` contains the publisher authorization record.
 
-Before enabling advertising, add the provider integrations, comply with their policies, and configure any required privacy disclosures, consent flow, and regional legal requirements.
+The bottom Monetag banner and the processing-page rewarded-video area remain **visual placeholders**. No Monetag or rewarded-video scripts are integrated; the video placeholder does not play and never blocks processing or downloads.
+
+Before production ad serving, confirm the site with Google, configure any required privacy disclosures and consent flow, and ensure `https://<your-domain>/ads.txt` is publicly accessible after deployment.
 
 ## Technology
 

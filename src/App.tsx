@@ -248,10 +248,34 @@ export default function App() {
 }
 
 function AdSlot({ position, label }: { position: "top" | "bottom"; label: string }) {
+  if (position === "top") {
+    return <AdSenseBanner />;
+  }
   return (
     <aside className={`ad-slot ad-slot--${position}`} aria-label={label}>
       <span>{label}</span>
       <span className="ad-slot__size">Responsive banner</span>
+    </aside>
+  );
+}
+
+function AdSenseBanner() {
+  useEffect(() => {
+    const adsWindow = window as Window & { adsbygoogle?: unknown[] };
+    adsWindow.adsbygoogle = adsWindow.adsbygoogle || [];
+    adsWindow.adsbygoogle.push({});
+  }, []);
+
+  return (
+    <aside className="ad-slot ad-slot--top" aria-label="Advertisement">
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block" }}
+        data-ad-client="ca-pub-3076317042249923"
+        data-ad-slot="7064928067"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
     </aside>
   );
 }
