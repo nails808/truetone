@@ -49,16 +49,21 @@ const after = toneAmp(out[0], 17500);
 
 let finite = true;
 let peak = 0;
+let maxAdjacentDelta = 0;
 for (const ch of out) {
   if (ch.length !== n) throw new Error(`length mismatch: ${ch.length} vs ${n}`);
   for (let i = 0; i < ch.length; i++) {
     if (!Number.isFinite(ch[i])) finite = false;
     const a = Math.abs(ch[i]);
     if (a > peak) peak = a;
+    if (i > 0) maxAdjacentDelta = Math.max(maxAdjacentDelta, Math.abs(ch[i] - ch[i - 1]));
   }
 }
+if (maxAdjacentDelta > 0.15) {
+  throw new Error(`unexpected sample discontinuity: ${maxAdjacentDelta.toFixed(4)}`);
+}
 
-const wav = encodeWav(out, sr, 24);
+const wav = encodeWav(out, sr, 16);
 const view = new DataView(wav);
 const riff = String.fromCharCode(...new Uint8Array(wav, 0, 4));
 const wave = String.fromCharCode(...new Uint8Array(wav, 8, 4));
@@ -70,4 +75,5 @@ console.log("all finite:    ", finite);
 console.log("peak:          ", peak.toFixed(4));
 console.log("watermark amp: ", before.toFixed(5), "->", after.toFixed(5));
 console.log("attenuation:   ", (20 * Math.log10(after / before)).toFixed(1), "dB");
-console.log("wav header:    ", riff, wave, "data", dataSize, "expected", n * 2 * 3);
+console.log("max sample step:", maxAdjacentDelta.toFixed(4));
+console.log("wav header:    ", riff, wave, "data", dataSize, "expected", n * 2 * 2);

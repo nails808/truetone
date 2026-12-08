@@ -77,13 +77,72 @@ function interpZero(arr: Float32Array, x: number): number {
 }
 
 function makeNorm(total: number): Float32Array {
-  const norm = new Float32Array(total);
-  const frames = Math.floor((total - N_FFT) / HOP) + 1;
-  for (let f = 0; f < frames; f++) {
-    const off = f * HOP;
-    for (let i = 0; i < N_FFT; i++) norm[off + i] += WINDOW_SQ[i];
+  // The overlap-add loop fills this once per channel. Keep normalization
+  // channel-local; sharing it between channels changes their output gain.
+  return new Float32Array(total);
+}
+
+/**
+ * Apply slow, continuous timing drift. Unlike moving fixed-size blocks, a
+ * smoothed delay curve doesn't insert zero-filled edges or create hard seams.
+ */
+function applyTimingVariation(
+  samples: Float32Array,
+  sampleRate: number,
+  maxDelayMs: number,
+  seed: number,
+): Float32Array {
+  const maxDelay = Math.round((maxDelayMs / 1000) * sampleRate);
+  if (maxDelay < 1 || samples.length < 4) return samples;
+
+  const controlHop = Math.max(1, Math.round(sampleRate * 0.05));
+  const controls = new Float32Array(Math.ceil(samples.length / controlHop) + 1);
+  const rng = mulberry32(seed);
+  for (let i = 0; i < controls.length; i++) {
+    controls[i] = (rng() * 2 - 1) * maxDelay;
   }
-  return norm;
+
+  // Smooth the random control points to avoid rapid delay changes (which
+  // would sound like pitch flutter rather than subtle timing variation).
+  const smooth = new Float32Array(controls.length);
+  smoothInto(controls, smooth, 6);
+
+  const output = new Float32Array(samples.length);
+  const fadeLength = Math.min(Math.round(sampleRate * 0.08), samples.length >> 1);
+
+  for (let i = 0; i < samples.length; i++) {
+    const controlPos = i / controlHop;
+    const controlIndex = Math.floor(controlPos);
+    const fraction = controlPos - controlIndex;
+    const a = smooth[Math.min(controlIndex, smooth.length - 1)];
+    const b = smooth[Math.min(controlIndex + 1, smooth.length - 1)];
+    let delay = a + (b - a) * fraction;
+
+    // Start and end at zero delay to avoid boundary discontinuities.
+    if (fadeLength > 0) {
+      const edge = Math.min(1, i / fadeLength, (samples.length - 1 - i) / fadeLength);
+      const fade = 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, edge));
+      delay *= fade;
+    }
+
+    const readPos = clamp(i + delay, 0, samples.length - 1);
+    const index = Math.floor(readPos);
+    const t = readPos - index;
+    const p0 = samples[Math.max(0, index - 1)];
+    const p1 = samples[index];
+    const p2 = samples[Math.min(samples.length - 1, index + 1)];
+    const p3 = samples[Math.min(samples.length - 1, index + 2)];
+
+    // Cubic interpolation keeps the delay smooth without the high-frequency
+    // loss of linear interpolation.
+    const c0 = p1;
+    const c1 = 0.5 * (p2 - p0);
+    const c2 = p0 - 2.5 * p1 + 2 * p2 - 0.5 * p3;
+    const c3 = 0.5 * (p3 - p0) + 1.5 * (p1 - p2);
+    output[i] = ((c3 * t + c2) * t + c1) * t + c0;
+  }
+
+  return output;
 }
 
 /**
@@ -244,40 +303,22 @@ function processChannel(
   }
 
   // ---- time domain: jitter, DC removal, soft clip, normalise -------------
-  if (activeHumanise && opts.humaniseJitterMs > 0) {
-    const jitterMax = Math.max(
-      0,
-      Math.round((opts.humaniseJitterMs / 1000) * sampleRate * opts.humaniseStrength),
-    );
-    if (jitterMax > 0) {
-      const rng = mulberry32(seed ^ 0x5f3759df);
-      const step = Math.max(1, Math.floor(0.03 * sampleRate));
-      for (let i = 0; i < out.length; i += step) {
-        const d = Math.round((rng() * 2 - 1) * jitterMax);
-        if (d === 0) continue;
-        const end = Math.min(i + step, out.length);
-        const len = end - i;
-        const seg = out.subarray(i, end);
-        const tmp = new Float32Array(len);
-        if (d > 0) {
-          const keep = Math.max(0, len - d);
-          tmp.set(seg.subarray(0, keep), Math.min(d, len));
-        } else {
-          const dd = Math.min(len, -d);
-          tmp.set(seg.subarray(dd), 0);
-        }
-        out.set(tmp, i);
-      }
-    }
-  }
+  const varied = activeHumanise && opts.humaniseJitterMs > 0
+    ? applyTimingVariation(
+        out,
+        sampleRate,
+        opts.humaniseJitterMs * opts.humaniseStrength,
+        seed ^ 0x5f3759df,
+      )
+    : out;
 
   let mean = 0;
-  for (let i = 0; i < out.length; i++) mean += out[i];
-  mean /= out.length || 1;
+  for (let i = 0; i < varied.length; i++) mean += varied[i];
+  mean /= varied.length || 1;
 
   let peak = 0;
-  for (let i = 0; i < out.length; i++) {
-    const v = Math.tanh((out[i] - mean) * 1.05) / 1.05;
+  for (let i = 0; i < varied.length; i++) {
+    const v = Math.tanh((varied[i] - mean) * 1.05) / 1.05;
     out[i] = v;
     const a = Math.abs(v);
     if (a > peak) peak = a;
@@ -298,7 +339,6 @@ export function processAudio(
   onProgress: (progress: number) => void,
 ): Float32Array[] {
   const total = Math.max(1, channels.length);
-  const norm = makeNorm((channels[0]?.length ?? 0) + N_FFT * 2);
   const results: Float32Array[] = [];
 
   for (let ch = 0; ch < channels.length; ch++) {
@@ -307,7 +347,7 @@ export function processAudio(
       sampleRate,
       opts,
       0x9e3779b9 + ch * 0x85ebca6b,
-      norm,
+      makeNorm(channels[ch].length + N_FFT * 2),
       (local) => onProgress(((ch + local) / total) * 0.92),
     );
     results.push(out);
