@@ -34,15 +34,15 @@ export function SettingsPanel({ settings, disabled, onChange, onPreset }: Props)
 
       <div className="field">
         <div className="field__head">
-          <span className="field__label">Humanise</span>
+          <span className="field__label">Texture variation</span>
           <Toggle
             checked={settings.humanise}
             onChange={(value) => onChange("humanise", value)}
-            label="Humanise"
+            label="Texture variation"
           />
         </div>
         <Slider
-          label="Strength"
+          label="Amount"
           value={settings.strength}
           min={0}
           max={1}
@@ -52,7 +52,7 @@ export function SettingsPanel({ settings, disabled, onChange, onPreset }: Props)
           onChange={(v) => onChange("strength", v)}
         />
         <Slider
-          label="Pitch drift"
+          label="Pitch variation"
           value={settings.cents}
           min={0}
           max={20}
@@ -62,7 +62,7 @@ export function SettingsPanel({ settings, disabled, onChange, onPreset }: Props)
           onChange={(v) => onChange("cents", v)}
         />
         <Slider
-          label="Timing jitter"
+          label="Timing variation"
           value={settings.jitterMs}
           min={0}
           max={10}
@@ -74,7 +74,7 @@ export function SettingsPanel({ settings, disabled, onChange, onPreset }: Props)
       </div>
 
       <div className="field">
-        <span className="field__label">Watermark band</span>
+        <span className="field__label">Watermark frequency range</span>
         <div className="band">
           <NumberField
             label="Low"
@@ -100,7 +100,7 @@ export function SettingsPanel({ settings, disabled, onChange, onPreset }: Props)
           />
         </div>
         <Slider
-          label="Gate depth"
+          label="Watermark reduction"
           value={settings.reductionDb}
           min={0}
           max={40}
@@ -109,7 +109,7 @@ export function SettingsPanel({ settings, disabled, onChange, onPreset }: Props)
           onChange={(v) => onChange("reductionDb", v)}
         />
         <Slider
-          label="Noise reduction"
+          label="Artifact and noise reduction"
           value={settings.propDecrease}
           min={0}
           max={1}

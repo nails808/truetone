@@ -32,7 +32,7 @@ const INITIAL: ProcessorState = {
   status: "idle",
   progress: 0,
   stage: "READY",
-  message: "Drop a track to begin. Everything happens on this device.",
+  message: "Choose an AI-generated song to check for watermark-like tones and artifacts.",
   error: null,
   result: null,
   meta: null,
@@ -40,30 +40,30 @@ const INITIAL: ProcessorState = {
 
 function describe(progress: number): { stage: string; message: string } {
   if (progress < 0.18) {
-    return { stage: "READ", message: "Opening the file and reading the sound inside." };
+    return { stage: "READ", message: "Opening your song and checking its audio format." };
   }
   if (progress < 0.32) {
-    return { stage: "ANALYSE", message: "Looking at the song one tiny slice at a time." };
+    return { stage: "ANALYSE", message: "Checking the song for high-frequency watermark traces." };
   }
   if (progress < 0.46) {
     return {
       stage: "ANALYSE",
-      message: "Finding the quiet, high-pitched beeps hidden in the music.",
+      message: "Looking for narrow tones that may be watermark artifacts.",
     };
   }
   if (progress < 0.58) {
-    return { stage: "CLEAN", message: "Turning down the hidden beeps." };
+    return { stage: "CLEAN", message: "Reducing watermark-like tones while keeping the music." };
   }
   if (progress < 0.7) {
-    return { stage: "CLEAN", message: "Wiping away the fuzzy background noise." };
+    return { stage: "CLEAN", message: "Taming leftover noise and rough audio edges." };
   }
   if (progress < 0.9) {
     return {
       stage: "SHAPE",
-      message: "Adding tiny human imperfections — like a real player.",
+      message: "Applying your optional texture-variation setting.",
     };
   }
-  return { stage: "WRITE", message: "Wrapping it all up into a brand-new file." };
+  return { stage: "WRITE", message: "Saving the cleaned song as a 16-bit WAV file." };
 }
 
 function outputName(input: string, bitDepth: number): string {
