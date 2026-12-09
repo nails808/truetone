@@ -158,8 +158,6 @@ export default function App() {
         </div>
       </header>
 
-      <AdSlot position="top" label="AdSense banner placement" />
-
       {page === "home" && (
         <>
           <section className="hero hero--home">
@@ -351,7 +349,7 @@ export default function App() {
         <p className="footer__fine">Use only on audio you have permission to process. TRUETONE is not affiliated with the music-generation services listed above.</p>
       </footer>
 
-      <AdSlot position="bottom" label="Monetag banner placement" />
+      <AdSenseBanner />
     </div>
   );
 }
@@ -372,11 +370,6 @@ function StepPage({ number, title, subtitle, children }: {
   );
 }
 
-function AdSlot({ position, label }: { position: "top" | "bottom"; label: string }) {
-  if (position === "top") return <AdSenseBanner />;
-  return <aside className="ad-slot ad-slot--bottom" aria-label={label}><span>{label}</span><span className="ad-slot__size">Responsive banner</span></aside>;
-}
-
 function AdSenseBanner() {
   useEffect(() => {
     const adsWindow = window as Window & { adsbygoogle?: unknown[] };
@@ -384,7 +377,7 @@ function AdSenseBanner() {
     adsWindow.adsbygoogle.push({});
   }, []);
   return (
-    <aside className="ad-slot ad-slot--top" aria-label="Advertisement">
+    <aside className="ad-slot ad-slot--bottom" aria-label="Advertisement">
       <ins className="adsbygoogle" style={{ display: "block" }} data-ad-client="ca-pub-3076317042249923" data-ad-slot="7064928067" data-ad-format="auto" data-full-width-responsive="true" />
     </aside>
   );

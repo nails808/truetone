@@ -101,7 +101,8 @@ select {
   border: 0;
 }
 
-.ad-slot--top .adsbygoogle {
+.ad-slot--top .adsbygoogle,
+.ad-slot--bottom .adsbygoogle {
   width: 100%;
 }
 

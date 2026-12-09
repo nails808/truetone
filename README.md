@@ -47,9 +47,9 @@ The host must serve `index.html` as the fallback for `/upload`, `/preset`, `/pro
 
 ## Advertising
 
-The top responsive banner is configured for Google AdSense publisher `ca-pub-3076317042249923`, ad slot `7064928067`. The publisher script is loaded in the document head, and `public/ads.txt` contains the publisher authorization record.
+The bottom responsive banner is configured for Google AdSense publisher `ca-pub-3076317042249923`, ad slot `7064928067`. The publisher script is loaded in the document head, and `public/ads.txt` contains the publisher authorization record. There is no banner at the top of the page.
 
-The bottom Monetag banner and the processing-page rewarded-video area remain **visual placeholders**. No Monetag or rewarded-video scripts are integrated; the video placeholder does not play and never blocks processing or downloads.
+The processing-page rewarded-video area remains a **visual placeholder**. It does not play a video and never blocks processing or downloads.
 
 Before production ad serving, confirm the site with Google, configure any required privacy disclosures and consent flow, and ensure `https://<your-domain>/ads.txt` is publicly accessible after deployment.
 
