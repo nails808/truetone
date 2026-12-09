@@ -14,21 +14,18 @@ export function SettingsPanel({ settings, disabled, onChange, onPreset }: Props)
   return (
     <fieldset className="settings" disabled={disabled}>
       <div className="field">
-        <label className="field__label" htmlFor="preset">
-          Preset
-        </label>
-        <select
-          id="preset"
-          className="select"
+        <md-outlined-select
+          class="material-select"
+          label="Genre preset"
           value={settings.genre}
-          onChange={(event) => onPreset(event.target.value)}
+          onInput={(event) =>
+            onPreset((event.currentTarget as HTMLElement & { value: string }).value)
+          }
         >
           {PRESETS.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.label}
-            </option>
+            <md-select-option key={p.id} value={p.id} headline={p.label} />
           ))}
-        </select>
+        </md-outlined-select>
         <p className="field__note">{preset.notes}</p>
       </div>
 
@@ -143,16 +140,20 @@ function Slider(props: {
         {props.label}
         <span className="ctl__value">{props.format(props.value)}</span>
       </span>
-      <input
-        className="range"
-        type="range"
-        min={props.min}
-        max={props.max}
-        step={props.step}
-        value={props.value}
-        disabled={props.disabled}
-        onChange={(event) => props.onChange(Number(event.target.value))}
-      />
+        <md-slider
+          class="material-slider"
+          min={props.min}
+          max={props.max}
+          step={props.step}
+          value={props.value}
+          disabled={props.disabled}
+          labeled
+          aria-label={props.label}
+          valueLabel={props.format(props.value)}
+          onInput={(event) =>
+            props.onChange(Number((event.currentTarget as HTMLElement & { value: number }).value))
+          }
+        />
     </label>
   );
 }
@@ -193,16 +194,14 @@ function Toggle(props: {
   label: string;
 }) {
   return (
-    <button
-      type="button"
-      className={`toggle${props.checked ? " is-on" : ""}`}
-      role="switch"
-      aria-checked={props.checked}
+    <md-switch
+      class="material-switch"
+      selected={props.checked}
       aria-label={props.label}
-      onClick={() => props.onChange(!props.checked)}
-    >
-      <span className="toggle__knob" aria-hidden />
-    </button>
+      onChange={(event) =>
+        props.onChange((event.currentTarget as HTMLElement & { selected: boolean }).selected)
+      }
+    />
   );
 }
 

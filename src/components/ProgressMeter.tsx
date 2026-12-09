@@ -23,8 +23,6 @@ export function ProgressMeter({ progress, stage, message, status }: Props) {
     if (progress >= STAGES[i].at) activeIndex = i;
   }
 
-  const fill = status === "working" ? Math.max(2, progress * 100) : progress * 100;
-
   return (
     <div className={`progress progress--${status}`}>
       <div className="progress__top">
@@ -35,17 +33,12 @@ export function ProgressMeter({ progress, stage, message, status }: Props) {
         </span>
       </div>
 
-      <div
-        className="bar"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={pct}
+      <md-linear-progress
+        class="material-progress"
+        value={status === "working" ? Math.max(0.02, progress) : progress}
+        max={1}
         aria-label="Processing progress"
-      >
-        <div className="bar__fill" style={{ width: `${fill}%` }} />
-        <div className="bar__ticks" aria-hidden />
-      </div>
+      />
 
       <p className="progress__msg" aria-live="polite">
         {message}

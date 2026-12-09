@@ -183,35 +183,43 @@ export default function App() {
   return (
     <div className="site">
       <header className="masthead">
-        <button className="brand" type="button" onClick={() => navigate("home")} aria-label="TRUETONE home">
+        <md-text-button class="brand" type="button" onClick={() => navigate("home")} aria-label="TRUETONE home">
           <BrandMark />
           <span className="brand__name">TRUETONE</span>
-        </button>
+        </md-text-button>
         <div className="masthead__meta">
           <span>AI music cleanup</span>
           <span className="sep" aria-hidden />
           <span>Runs on your device</span>
         </div>
-        <button
-          className={`menu-toggle${menuOpen ? " is-open" : ""}`}
+        <md-icon-button
+          class="menu-toggle"
           type="button"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="site-navigation"
+          toggle
+          selected={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          <span />
-          <span />
-          <span />
-        </button>
+          {menuOpen ? (
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          )}
+        </md-icon-button>
       </header>
 
       {menuOpen && (
         <nav className="site-nav" id="site-navigation" aria-label="Main navigation">
-          <button type="button" onClick={() => navigate("home")}>Home</button>
-          <button type="button" onClick={() => navigate("faq")}>FAQ</button>
-          <button type="button" onClick={() => navigate("privacy")}>Privacy &amp; processing</button>
-          <button className="site-nav__cta" type="button" onClick={() => navigate("upload")}>Start cleaning</button>
+          <md-text-button type="button" onClick={() => navigate("home")}>Home</md-text-button>
+          <md-text-button type="button" onClick={() => navigate("faq")}>FAQ</md-text-button>
+          <md-text-button type="button" onClick={() => navigate("privacy")}>Privacy &amp; processing</md-text-button>
+          <md-filled-button class="site-nav__cta" type="button" onClick={() => navigate("upload")}>Start cleaning</md-filled-button>
         </nav>
       )}
 
@@ -220,7 +228,7 @@ export default function App() {
           <section className="hero hero--home">
             <div>
               <p className="eyebrow">Made for AI-generated music</p>
-              <h1>AI Music Watermark Remover</h1>
+              <h1 className="md-typescale-display-medium">AI Music Watermark Remover</h1>
             </div>
             <div className="hero__copy">
               <p className="lede">
@@ -230,15 +238,15 @@ export default function App() {
             </div>
           </section>
           <div className="hero-cta">
-            <button className="btn btn--primary" onClick={() => navigate("upload")} type="button">
+            <md-filled-button class="btn btn--primary" onClick={() => navigate("upload")} type="button">
               Get started <span aria-hidden>→</span>
-            </button>
+            </md-filled-button>
           </div>
 
           <section className="intro-grid">
             <article className="material-card intro-card">
               <span className="card-icon" aria-hidden>✳</span>
-              <h2>Clean AI-generated songs</h2>
+              <h2 className="md-typescale-title-large">Clean AI-generated songs</h2>
               <p>Works with downloaded audio from popular AI music generators:</p>
               <ul className="service-list">
                 <li>Suno</li>
@@ -306,10 +314,10 @@ export default function App() {
             )}
             <p className="privacy-note"><LockMark /> Processed on your device. Never uploaded.</p>
             <div className="step-actions">
-              <button className="btn btn--text" type="button" onClick={() => navigate("home")}>Back</button>
-              <button className="btn btn--primary" type="button" disabled={!file} onClick={() => navigate("preset")}>
+              <md-text-button class="btn btn--text" type="button" onClick={() => navigate("home")}>Back</md-text-button>
+              <md-filled-button class="btn btn--primary" type="button" disabled={!file} onClick={() => navigate("preset")}>
                 Choose a preset <span aria-hidden>→</span>
-              </button>
+              </md-filled-button>
             </div>
           </div>
         </StepPage>
@@ -319,18 +327,23 @@ export default function App() {
         <StepPage number="02" title="Choose a genre preset" subtitle="Select a preset or adjust advanced cleanup settings.">
           <div className="preset-grid" role="radiogroup" aria-label="Genre presets">
             {PRESETS.map((preset) => (
-              <button
+              <label
                 className={`material-card preset-card${settings.genre === preset.id ? " is-selected" : ""}`}
                 key={preset.id}
-                type="button"
-                role="radio"
-                aria-checked={settings.genre === preset.id}
-                onClick={() => applyPreset(preset.id)}
               >
-                <span className="preset-card__radio" aria-hidden />
-                <strong>{preset.label}</strong>
-                <span>{preset.notes}</span>
-              </button>
+                <md-radio
+                  class="preset-card__radio"
+                  name="genre-preset"
+                  value={preset.id}
+                  checked={settings.genre === preset.id}
+                  aria-label={preset.label}
+                  onChange={() => applyPreset(preset.id)}
+                />
+                <span className="preset-card__content">
+                  <strong>{preset.label}</strong>
+                  <span>{preset.notes}</span>
+                </span>
+              </label>
             ))}
           </div>
 
@@ -357,10 +370,10 @@ export default function App() {
           </section>
 
           <div className="step-actions">
-            <button className="btn btn--text" type="button" onClick={() => navigate("upload")}>Back</button>
-            <button className="btn btn--primary" type="button" onClick={process}>
+            <md-text-button class="btn btn--text" type="button" onClick={() => navigate("upload")}>Back</md-text-button>
+            <md-filled-button class="btn btn--primary" type="button" onClick={process}>
               Remove watermarks <span aria-hidden>→</span>
-            </button>
+            </md-filled-button>
           </div>
         </StepPage>
       )}
@@ -388,9 +401,9 @@ export default function App() {
             </section>
 
             {busy ? (
-              <button className="btn btn--text cancel-btn" type="button" onClick={backFromProcessing}>Cancel and go back</button>
+              <md-text-button class="btn btn--text cancel-btn" type="button" onClick={backFromProcessing}>Cancel and go back</md-text-button>
             ) : state.status === "error" ? (
-              <button className="btn btn--primary" type="button" onClick={() => navigate("preset")}>Back to presets</button>
+              <md-filled-button class="btn btn--primary" type="button" onClick={() => navigate("preset")}>Back to presets</md-filled-button>
             ) : null}
           </section>
         </StepPage>
@@ -403,13 +416,13 @@ export default function App() {
             <p className="success-card__intro">Your cleaned AI-generated song is ready to download.</p>
             {result && <p className="success-card__file">{result.name} · {formatBytes(result.size)} · {(result.ms / 1000).toFixed(1)} sec</p>}
             {result && (
-              <a className="btn btn--primary" href={result.url} download={result.name}>
+              <md-filled-button class="btn btn--primary" href={result.url} download={result.name}>
                 Download 16-bit WAV <span aria-hidden>↓</span>
-              </a>
+              </md-filled-button>
             )}
-            <button className="btn btn--outlined" type="button" onClick={startAgain}>
+            <md-outlined-button class="btn btn--outlined" type="button" onClick={startAgain}>
               Clean another song
-            </button>
+            </md-outlined-button>
             <p className="fineprint">Choose another preset to process a new song.</p>
           </section>
         </StepPage>
@@ -433,7 +446,7 @@ function StepPage({ number, title, subtitle, children }: {
   return (
     <main className="step-page">
       <p className="eyebrow">STEP {number} / TRUETONE</p>
-      <h1>{title}</h1>
+      <h1 className="md-typescale-headline-large">{title}</h1>
       <p className="step-subtitle">{subtitle}</p>
       {children}
     </main>
