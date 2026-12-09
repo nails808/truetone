@@ -19,7 +19,7 @@ export function Dropzone({ file, disabled, onFile }: Props) {
       className={`dropzone${dragging ? " is-drag" : ""}${disabled ? " is-disabled" : ""}`}
       role="button"
       tabIndex={0}
-      aria-label="Choose an audio file"
+      aria-label="Choose an AI-generated song audio file"
       aria-disabled={disabled}
       onClick={pick}
       onKeyDown={(event) => {
@@ -59,7 +59,7 @@ export function Dropzone({ file, disabled, onFile }: Props) {
       />
 
       <span className="dropzone__title">
-        {file ? "Replace track" : "Drop an audio file"}
+        {file ? "Replace song file" : "Drop an AI song file"}
       </span>
       <span className="dropzone__hint">WAV · AIFF · MP3 · FLAC · OGG · M4A</span>
     </div>

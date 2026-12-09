@@ -59,6 +59,14 @@ const ROUTES: Record<Page, string> = {
   success: "/success",
 };
 
+const PAGE_TITLES: Record<Page, string> = {
+  home: "AI Music Watermark Remover | TRUETONE",
+  upload: "Upload AI Music | TRUETONE",
+  preset: "Choose Audio Cleanup Preset | TRUETONE",
+  processing: "Cleaning AI Music | TRUETONE",
+  success: "Download Cleaned AI Music | TRUETONE",
+};
+
 function pageForPath(path: string): Page {
   return (Object.entries(ROUTES).find(([, route]) => path === route)?.[0] as Page) ?? "home";
 }
@@ -78,6 +86,10 @@ export default function App() {
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[page];
+  }, [page]);
 
   useEffect(() => {
     if (state.status === "done") {
@@ -153,16 +165,12 @@ export default function App() {
           <section className="hero hero--home">
             <div>
               <p className="eyebrow">Made for AI-generated music</p>
-              <h1>
-                Remove watermarks
-                <br />
-                <em>and artifacts.</em>
-              </h1>
+              <h1>AI Music Watermark Remover</h1>
             </div>
             <div className="hero__copy">
               <p className="lede">
-                Clean up AI-generated songs by reducing common high-frequency watermarks
-                and unwanted audio artifacts. Keep your track on your device from start to finish.
+                Remove common watermarks and audio artifacts from AI-generated songs.
+                Process music privately in your browser. Export a 16-bit WAV.
               </p>
               <button className="btn btn--primary" onClick={() => navigate("upload")} type="button">
                 Get started <span aria-hidden>→</span>
@@ -173,11 +181,8 @@ export default function App() {
           <section className="intro-grid">
             <article className="material-card intro-card">
               <span className="card-icon" aria-hidden>✳</span>
-              <h2>Made for AI song exports</h2>
-              <p>
-                Use TRUETONE with audio you generated or are licensed to edit. It works with
-                downloaded song files from services such as:
-              </p>
+              <h2>Clean AI-generated songs</h2>
+              <p>Works with downloaded audio from popular AI music generators:</p>
               <ul className="service-list">
                 <li>Suno</li>
                 <li>Udio</li>
@@ -186,29 +191,40 @@ export default function App() {
                 <li>Boomy</li>
               </ul>
               <p className="fineprint">
-                These are examples of AI music services, not endorsements or integrations.
-                Output depends on the source track.
+                Examples only. TRUETONE is not affiliated with these services.
               </p>
             </article>
             <article className="material-card intro-card intro-card--accent">
               <span className="card-icon" aria-hidden>◉</span>
-              <h2>Private by design</h2>
-              <p>
-                Your file is processed locally in your browser. It is not uploaded to our
-                servers, and the output is a 16-bit WAV at the original sample rate.
-              </p>
+              <h2>Private audio cleanup</h2>
+              <p>Your song stays on your device. No upload. Download a 16-bit WAV at the original sample rate.</p>
               <div className="feature-list">
-                <span>01 <b>Choose your song</b></span>
-                <span>02 <b>Pick a genre preset</b></span>
-                <span>03 <b>Download the cleaned WAV</b></span>
+                <span>01 <b>Upload a song</b></span>
+                <span>02 <b>Choose a genre preset</b></span>
+                <span>03 <b>Download clean WAV</b></span>
               </div>
             </article>
+          </section>
+          <section className="material-card faq-card" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">AI music cleanup FAQ</h2>
+            <div className="faq-item">
+              <h3>What does TRUETONE remove?</h3>
+              <p>It targets common high-frequency watermark-like tones and audio artifacts. Results vary by song.</p>
+            </div>
+            <div className="faq-item">
+              <h3>Is my music uploaded?</h3>
+              <p>No. Your song is processed locally in your browser.</p>
+            </div>
+            <div className="faq-item">
+              <h3>What format is the cleaned song?</h3>
+              <p>Download a 16-bit PCM WAV at the original sample rate.</p>
+            </div>
           </section>
         </>
       )}
 
       {page === "upload" && (
-        <StepPage number="01" title="Add your AI-generated song" subtitle="Choose the audio file you want TRUETONE to clean up.">
+        <StepPage number="01" title="Upload AI music" subtitle="Choose an audio file to clean.">
           <div className="material-card step-card">
             <Dropzone file={file} disabled={busy} onFile={handleFile} />
             {file && (
@@ -218,7 +234,7 @@ export default function App() {
                 {meta && <span>{formatDuration(meta.duration)} · {(meta.sampleRate / 1000).toFixed(1)} kHz</span>}
               </div>
             )}
-            <p className="privacy-note"><LockMark /> Your song stays on this device. It is never uploaded.</p>
+            <p className="privacy-note"><LockMark /> Processed on your device. Never uploaded.</p>
             <div className="step-actions">
               <button className="btn btn--text" type="button" onClick={() => navigate("home")}>Back</button>
               <button className="btn btn--primary" type="button" disabled={!file} onClick={() => navigate("preset")}>
@@ -230,7 +246,7 @@ export default function App() {
       )}
 
       {page === "preset" && (
-        <StepPage number="02" title="Choose a sound" subtitle="Start with a genre preset. You can fine-tune the cleanup if you want.">
+        <StepPage number="02" title="Choose a genre preset" subtitle="Select a preset or adjust advanced cleanup settings.">
           <div className="preset-grid" role="radiogroup" aria-label="Genre presets">
             {PRESETS.map((preset) => (
               <button
@@ -255,7 +271,7 @@ export default function App() {
               aria-expanded={advanced}
               onClick={() => setAdvanced((open) => !open)}
             >
-              <span><b>Advanced settings</b><small>Adjust the cleanup by hand, if you need to.</small></span>
+              <span><b>Advanced settings</b><small>Manually adjust watermark and artifact removal.</small></span>
               <span className={`chevron${advanced ? " is-open" : ""}`} aria-hidden>⌄</span>
             </button>
             {advanced && (
@@ -273,7 +289,7 @@ export default function App() {
           <div className="step-actions">
             <button className="btn btn--text" type="button" onClick={() => navigate("upload")}>Back</button>
             <button className="btn btn--primary" type="button" onClick={process}>
-              Continue to cleanup <span aria-hidden>→</span>
+              Remove watermarks <span aria-hidden>→</span>
             </button>
           </div>
         </StepPage>
@@ -282,7 +298,7 @@ export default function App() {
       {page === "processing" && (
         <StepPage
           number="03"
-          title="Cleaning your song"
+          title="Removing watermarks and artifacts"
           subtitle={file ? `${file.name}${meta ? ` · ${formatDuration(meta.duration)}` : ""}` : "Processing audio in your browser."}
         >
           <section className="material-card process-panel" aria-label="Audio processing progress">
@@ -292,10 +308,9 @@ export default function App() {
 
             <section className="reward-placeholder" aria-label="Optional creator support video placement">
               <span className="reward-placeholder__tag">SUPPORT THE CREATOR</span>
-              <strong>Thanks for being here</strong>
+              <strong>Support the creator</strong>
               <p>
-                This space is reserved for an optional creator-support video. It is a placeholder
-                for now; no video is playing.
+                An optional creator-support video may appear here. This is only a placeholder.
               </p>
               <span className="reward-placeholder__note">
                 You never have to watch a video to process or download your song.
@@ -312,10 +327,10 @@ export default function App() {
       )}
 
       {page === "success" && (
-        <StepPage number="04" title="Your cleaned song is ready" subtitle="The finished file was created on this device.">
+        <StepPage number="04" title="Clean WAV ready" subtitle="Watermark and artifact cleanup is complete.">
           <section className="material-card success-card">
             <span className="success-mark" aria-hidden>✓</span>
-            <p className="success-card__intro">Your AI-generated song has been processed.</p>
+            <p className="success-card__intro">Your cleaned AI-generated song is ready to download.</p>
             {result && <p className="success-card__file">{result.name} · {formatBytes(result.size)} · {(result.ms / 1000).toFixed(1)} sec</p>}
             {result && (
               <a className="btn btn--primary" href={result.url} download={result.name}>
@@ -325,7 +340,7 @@ export default function App() {
             <button className="btn btn--outlined" type="button" onClick={startAgain}>
               Clean another song
             </button>
-            <p className="fineprint">Want to adjust the sound? Start another cleanup with a different preset.</p>
+            <p className="fineprint">Choose another preset to process a new song.</p>
           </section>
         </StepPage>
       )}

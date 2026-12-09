@@ -1099,6 +1099,10 @@ body::before { display: none; }
 .intro-card p { color: var(--muted); font-size: 14px; line-height: 1.65; }
 .card-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); font-size: 23px; }
 .intro-card--accent { background: #f0ebf8; border-color: #e7def2; }
+.faq-card { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 26px; margin: 0 0 42px; }
+.faq-card h2 { grid-column: 1 / -1; margin: 0; font-size: 20px; }
+.faq-item h3 { margin: 0 0 6px; font-size: 14px; }
+.faq-item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .service-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
 .service-list li { padding: 7px 12px; border-radius: 100px; background: #f1eff4; color: #514d57; font-size: 12px; font-weight: 600; }
 .fineprint { color: var(--faint) !important; font-size: 11px !important; }
@@ -1188,6 +1192,8 @@ body::before { display: none; }
   .site { width: calc(100% - 32px); }
   .hero { grid-template-columns: 1fr; gap: 20px; padding: 42px 0 26px; }
   .intro-grid { grid-template-columns: 1fr; }
+  .faq-card { grid-template-columns: 1fr; }
+  .faq-card h2 { grid-column: auto; }
   .preset-grid { grid-template-columns: repeat(2, 1fr); }
   .step-page { margin: 34px auto 54px; }
 }
