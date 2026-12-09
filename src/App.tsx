@@ -183,10 +183,10 @@ export default function App() {
   return (
     <div className="site">
       <header className="masthead">
-        <md-text-button class="brand" type="button" onClick={() => navigate("home")} aria-label="TRUETONE home">
+        <button className="brand" type="button" onClick={() => navigate("home")} aria-label="TRUETONE home">
           <BrandMark />
           <span className="brand__name">TRUETONE</span>
-        </md-text-button>
+        </button>
         <div className="masthead__meta">
           <span>AI music cleanup</span>
           <span className="sep" aria-hidden />
