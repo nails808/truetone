@@ -45,14 +45,6 @@ TRUETONE is a static site. Build it with `npm run build` and deploy `dist/` to a
 
 The host must serve `index.html` as the fallback for `/upload`, `/preset`, `/processing`, and `/success` (SPA history fallback). Serve the production site over HTTPS to support modern browser APIs and secure contexts.
 
-## Advertising
-
-The bottom responsive banner is configured for Google AdSense publisher `ca-pub-3076317042249923`, ad slot `7064928067`. The publisher script is loaded in the document head, and `public/ads.txt` contains the publisher authorization record. There is no banner at the top of the page.
-
-The processing-page rewarded-video area remains a **visual placeholder**. It does not play a video and never blocks processing or downloads.
-
-Before production ad serving, confirm the site with Google, configure any required privacy disclosures and consent flow, and ensure `https://<your-domain>/ads.txt` is publicly accessible after deployment.
-
 ## Technology
 
 - React 18, TypeScript, Vite
