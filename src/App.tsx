@@ -227,11 +227,13 @@ export default function App() {
                 Remove common watermarks and audio artifacts from AI-generated songs.
                 Process music privately in your browser. Export a 16-bit WAV.
               </p>
-              <button className="btn btn--primary" onClick={() => navigate("upload")} type="button">
-                Get started <span aria-hidden>→</span>
-              </button>
             </div>
           </section>
+          <div className="hero-cta">
+            <button className="btn btn--primary" onClick={() => navigate("upload")} type="button">
+              Get started <span aria-hidden>→</span>
+            </button>
+          </div>
 
           <section className="intro-grid">
             <article className="material-card intro-card">
@@ -414,9 +416,7 @@ export default function App() {
       )}
 
       <footer className="footer">
-        <div><BrandMark /><span className="brand__name">TRUETONE</span></div>
-        <p>AI-generated music cleanup that runs in your browser.</p>
-        <p className="footer__fine">Use only on audio you have permission to process. TRUETONE is not affiliated with the music-generation services listed above.</p>
+        <p className="footer__brandline"><strong>TRUETONE</strong> - AI-generated music cleanup that runs in your browser.</p>
       </footer>
 
       <AdSenseBanner />
