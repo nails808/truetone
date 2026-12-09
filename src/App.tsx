@@ -9,7 +9,7 @@ import type { ProcessOptions } from "./audio/processor";
 import { useProcessor } from "./hooks/useProcessor";
 import type { Settings } from "./types";
 
-type Page = "home" | "upload" | "preset" | "processing" | "success";
+type Page = "home" | "upload" | "preset" | "processing" | "success" | "faq" | "privacy";
 
 function settingsFromPreset(id: string): Settings {
   const preset = getPreset(id);
@@ -57,14 +57,39 @@ const ROUTES: Record<Page, string> = {
   preset: "/preset",
   processing: "/processing",
   success: "/success",
+  faq: "/faq",
+  privacy: "/privacy",
 };
 
-const PAGE_TITLES: Record<Page, string> = {
-  home: "AI Music Watermark Remover | TRUETONE",
-  upload: "Upload AI Music | TRUETONE",
-  preset: "Choose Audio Cleanup Preset | TRUETONE",
-  processing: "Cleaning AI Music | TRUETONE",
-  success: "Download Cleaned AI Music | TRUETONE",
+const PAGE_META: Record<Page, { title: string; description: string }> = {
+  home: {
+    title: "AI Music Watermark Remover | TRUETONE",
+    description: "Remove common watermarks and audio artifacts from AI-generated music. Process songs in your browser and export clean 16-bit WAV files.",
+  },
+  upload: {
+    title: "Upload AI Music | TRUETONE",
+    description: "Choose an AI-generated song to clean locally with TRUETONE.",
+  },
+  preset: {
+    title: "AI Music Cleanup Presets | TRUETONE",
+    description: "Choose a genre preset to target common watermarks and artifacts in AI-generated music.",
+  },
+  processing: {
+    title: "Processing AI Music | TRUETONE",
+    description: "TRUETONE processes your selected song locally in your browser.",
+  },
+  success: {
+    title: "Download Cleaned AI Music | TRUETONE",
+    description: "Download your cleaned AI-generated song as a 16-bit WAV file.",
+  },
+  faq: {
+    title: "AI Music Watermark Removal FAQ | TRUETONE",
+    description: "Answers about AI music watermark and artifact removal, supported generators, privacy, and WAV downloads.",
+  },
+  privacy: {
+    title: "Privacy & Local Audio Processing | TRUETONE",
+    description: "Learn how TRUETONE processes audio locally and handles your files and advertising data.",
+  },
 };
 
 function pageForPath(path: string): Page {
@@ -76,6 +101,7 @@ export default function App() {
   const [settings, setSettings] = useState<Settings>(() => settingsFromPreset("default"));
   const [page, setPage] = useState<Page>(() => pageForPath(window.location.pathname));
   const [advanced, setAdvanced] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const { state, run, reset, cancel } = useProcessor();
   const busy = state.status === "working";
   const meta = state.meta;
@@ -88,7 +114,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = PAGE_TITLES[page];
+    const meta = PAGE_META[page];
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", meta.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", meta.description);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", meta.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", meta.description);
+    const canonicalUrl = `https://truetone.au${ROUTES[page] === "/" ? "/" : ROUTES[page]}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonicalUrl);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonicalUrl);
   }, [page]);
 
   useEffect(() => {
@@ -100,6 +135,7 @@ export default function App() {
 
   const navigate = (next: Page, replace = false) => {
     setPage(next);
+    setMenuOpen(false);
     const method = replace ? "replaceState" : "pushState";
     window.history[method]({}, "", ROUTES[next]);
   };
@@ -156,7 +192,28 @@ export default function App() {
           <span className="sep" aria-hidden />
           <span>Runs on your device</span>
         </div>
+        <button
+          className={`menu-toggle${menuOpen ? " is-open" : ""}`}
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="site-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </header>
+
+      {menuOpen && (
+        <nav className="site-nav" id="site-navigation" aria-label="Main navigation">
+          <button type="button" onClick={() => navigate("home")}>Home</button>
+          <button type="button" onClick={() => navigate("faq")}>FAQ</button>
+          <button type="button" onClick={() => navigate("privacy")}>Privacy &amp; processing</button>
+          <button className="site-nav__cta" type="button" onClick={() => navigate("upload")}>Start cleaning</button>
+        </nav>
+      )}
 
       {page === "home" && (
         <>
@@ -192,33 +249,46 @@ export default function App() {
                 Examples only. TRUETONE is not affiliated with these services.
               </p>
             </article>
-            <article className="material-card intro-card intro-card--accent">
-              <span className="card-icon" aria-hidden>◉</span>
-              <h2>Private audio cleanup</h2>
-              <p>Your song stays on your device. No upload. Download a 16-bit WAV at the original sample rate.</p>
-              <div className="feature-list">
-                <span>01 <b>Upload a song</b></span>
-                <span>02 <b>Choose a genre preset</b></span>
-                <span>03 <b>Download clean WAV</b></span>
-              </div>
-            </article>
-          </section>
-          <section className="material-card faq-card" aria-labelledby="faq-heading">
-            <h2 id="faq-heading">AI music cleanup FAQ</h2>
-            <div className="faq-item">
-              <h3>What does TRUETONE remove?</h3>
-              <p>It targets common high-frequency watermark-like tones and audio artifacts. Results vary by song.</p>
-            </div>
-            <div className="faq-item">
-              <h3>Is my music uploaded?</h3>
-              <p>No. Your song is processed locally in your browser.</p>
-            </div>
-            <div className="faq-item">
-              <h3>What format is the cleaned song?</h3>
-              <p>Download a 16-bit PCM WAV at the original sample rate.</p>
-            </div>
           </section>
         </>
+      )}
+
+      {page === "faq" && (
+        <ContentPage eyebrow="HELP" title="AI music cleanup FAQ" intro="Quick answers about watermark and artifact removal.">
+          <article className="content-card">
+            <h2>What does TRUETONE remove?</h2>
+            <p>It targets common high-frequency watermark-like tones and audio artifacts. Results vary by song.</p>
+          </article>
+          <article className="content-card">
+            <h2>Does TRUETONE upload my audio?</h2>
+            <p>No. Your selected song is processed in your browser and is not sent to TRUETONE servers.</p>
+          </article>
+          <article className="content-card">
+            <h2>What file do I get?</h2>
+            <p>A 16-bit PCM WAV at the original sample rate.</p>
+          </article>
+          <article className="content-card">
+            <h2>Which AI music tools can I use?</h2>
+            <p>Use downloaded audio from Suno, Udio, Stable Audio, AIVA, Boomy, and other music generators. TRUETONE is not affiliated with those services.</p>
+          </article>
+        </ContentPage>
+      )}
+
+      {page === "privacy" && (
+        <ContentPage eyebrow="PRIVACY" title="Your audio stays yours" intro="TRUETONE processes audio locally in your web browser.">
+          <article className="content-card">
+            <h2>Local audio processing</h2>
+            <p>Your selected audio is decoded and cleaned on your device. TRUETONE does not upload your source audio to its servers.</p>
+          </article>
+          <article className="content-card">
+            <h2>Files and downloads</h2>
+            <p>The cleaned WAV is held in browser memory until you download it or leave the page. TRUETONE does not keep a server-side copy.</p>
+          </article>
+          <article className="content-card">
+            <h2>Advertising</h2>
+            <p>Third-party advertising providers may load scripts and use cookies or similar technologies under their own privacy policies. The audio file itself is processed locally.</p>
+          </article>
+        </ContentPage>
       )}
 
       {page === "upload" && (
@@ -366,6 +436,22 @@ function StepPage({ number, title, subtitle, children }: {
       <h1>{title}</h1>
       <p className="step-subtitle">{subtitle}</p>
       {children}
+    </main>
+  );
+}
+
+function ContentPage({ eyebrow, title, intro, children }: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  children: ReactNode;
+}) {
+  return (
+    <main className="step-page content-page">
+      <p className="eyebrow">{eyebrow} / TRUETONE</p>
+      <h1>{title}</h1>
+      <p className="step-subtitle">{intro}</p>
+      <div className="content-grid">{children}</div>
     </main>
   );
 }
