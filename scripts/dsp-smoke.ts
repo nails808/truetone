@@ -1,5 +1,5 @@
-import { processAudio, type ProcessOptions } from "../src/audio/processor";
-import { encodeWav } from "../src/audio/wav";
+import { processAudio, type ProcessOptions } from "../src/app/audio/processor";
+import { encodeWav } from "../src/app/audio/wav";
 
 const sr = 44100;
 const seconds = 2;

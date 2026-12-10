@@ -123,5 +123,5 @@ export function extractChannels(buffer: AudioBuffer): Float32Array[] {
 }
 
 export function createProcessorWorker(): Worker {
-  return new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
+  return new Worker(new URL("./processor.worker.ts", import.meta.url), { type: "module" });
 }

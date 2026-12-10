@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 96" role="img" aria-label="TRUETONE">
+  <rect x="6" y="6" width="84" height="84" rx="24" fill="#8c8c8c"/>
+  <g fill="#ffffff">
+    <rect x="22.5" y="41" width="5" height="14" rx="2.5"/>
+    <rect x="34.5" y="29" width="5" height="38" rx="2.5"/>
+    <rect x="46.5" y="17" width="5" height="62" rx="2.5"/>
+    <rect x="58.5" y="33" width="5" height="30" rx="2.5"/>
+    <rect x="70.5" y="25" width="5" height="46" rx="2.5"/>
+    <rect x="82.5" y="43" width="5" height="10" rx="2.5"/>
+  </g>
+  <text x="112" y="63" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="44" font-weight="700" letter-spacing="7" fill="#8c8c8c">TRUETONE</text>
+</svg>

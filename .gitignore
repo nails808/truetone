@@ -1,12 +1,10 @@
 node_modules
 dist
-dist-ssr
+.angular
+coverage
+.DS_Store
 *.local
 .env
 .env.*
 !.env.example
-.DS_Store
-.vite
-coverage
 *.tsbuildinfo
-scripts/.dsp-smoke.mjs

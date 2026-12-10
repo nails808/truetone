@@ -199,7 +199,7 @@ const PRESET_MAP: Record<string, Preset> = Object.fromEntries(
 );
 
 export function getPreset(id: string): Preset {
-  return PRESET_MAP[id] ?? PRESET_MAP.default;
+  return PRESET_MAP[id] ?? PRESET_MAP["default"];
 }
 
 /** Carriers commonly left behind by watermarking systems. */

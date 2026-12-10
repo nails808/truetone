@@ -1,0 +1,42 @@
+<mat-toolbar class="top-bar">
+  <a class="brand" routerLink="/" aria-label="TRUETONE home">
+    <app-tru-logo variant="full" [height]="30" />
+  </a>
+  <span class="spacer"></span>
+  <span class="bar-meta">AI music cleanup</span>
+  <button
+    mat-icon-button
+    [matMenuTriggerFor]="mainMenu"
+    aria-label="Open navigation menu"
+    aria-haspopup="menu"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+  <mat-menu #mainMenu="matMenu">
+    <a mat-menu-item routerLink="/">
+      <mat-icon>home</mat-icon>
+      <span>Cleaner</span>
+    </a>
+    <a mat-menu-item routerLink="/faq">
+      <mat-icon>help</mat-icon>
+      <span>FAQ</span>
+    </a>
+    <a mat-menu-item routerLink="/privacy">
+      <mat-icon>lock</mat-icon>
+      <span>Privacy &amp; processing</span>
+    </a>
+  </mat-menu>
+</mat-toolbar>
+
+<div class="page-container">
+  <router-outlet />
+
+  <footer class="footer">
+    <p class="brandline">
+      <app-tru-logo variant="icon" [height]="24" />
+      <span><strong>TRUETONE</strong> - AI-generated music cleanup that runs in your browser.</span>
+    </p>
+  </footer>
+
+  <app-ad-banner />
+</div>
