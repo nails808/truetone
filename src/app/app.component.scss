@@ -1,6 +1,19 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+}
+
+.page-container {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.page-container > :not(.footer):not(app-ad-banner) {
+  flex: 1 0 auto;
 }
 
 .top-bar {
@@ -30,21 +43,25 @@
 }
 
 .footer {
-  margin-top: 56px;
+  margin-top: auto;
   padding: 20px 0 4px;
   border-top: 1px solid var(--mat-sys-outline-variant);
   text-align: center;
 }
 
 .brandline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  display: block;
+  text-align: center;
   margin: 0;
+  max-width: 100%;
   color: var(--mat-sys-on-surface-variant);
   font: var(--mat-sys-body-medium);
+}
+
+.brandline app-tru-logo {
+  display: inline-block;
+  vertical-align: -6px;
+  margin-right: 8px;
 }
 
 .brandline strong {

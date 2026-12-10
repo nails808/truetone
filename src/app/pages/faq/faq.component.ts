@@ -25,8 +25,8 @@ import { MatButtonModule } from '@angular/material/button';
   styles: [`
     .page{max-width:820px;margin:0 auto;padding:40px 0 8px}
     .eyebrow{margin:0 0 12px;color:var(--mat-sys-primary);font:var(--mat-sys-label-large);letter-spacing:.08em;text-transform:uppercase}
-    h1{margin:0}
-    mat-expansion-panel{margin-bottom:12px}
+    h1{margin:0 0 20px}
+    mat-expansion-panel{margin-bottom:12px;box-shadow:none;border:1px solid var(--mat-sys-outline-variant);border-radius:var(--mat-sys-corner-medium);overflow:hidden;background:var(--mat-sys-surface-container-lowest)}
     mat-expansion-panel p{margin:0;color:var(--mat-sys-on-surface-variant);font:var(--mat-sys-body-medium);line-height:1.6}
     .cta{margin-top:28px}
   `],

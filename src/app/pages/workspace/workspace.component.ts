@@ -187,6 +187,16 @@ import { AdvancedSettingsComponent } from '../../shared/advanced-settings/advanc
     .muted{margin:0;color:var(--mat-sys-on-surface-variant);font:var(--mat-sys-body-medium)}
     .done-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
     @media(max-width:840px){.presets{grid-template-columns:repeat(2,1fr)}}
+    .start mat-chip-set{display:flex;justify-content:center;flex-wrap:wrap}
+    @media(max-width:640px){
+      .start h1{font-size:34px;line-height:40px}
+      .lede{font-size:15px}
+      :host ::ng-deep .mat-stepper-horizontal{overflow-x:hidden}
+      :host ::ng-deep .mat-stepper-horizontal-line{min-width:14px}
+      :host ::ng-deep .mat-step-header{padding:0 6px}
+      :host ::ng-deep .mat-step-label{display:none}
+      :host ::ng-deep .mat-step-header[aria-selected="true"] .mat-step-label{display:inline-block}
+    }
     @media(max-width:540px){.presets{grid-template-columns:1fr}.workspace{padding-top:28px}}
   `],
 })
