@@ -16,43 +16,6 @@ One linear Material stepper keeps the whole job in view:
 
 Audio is decoded, cleaned, and encoded on the device (Web Audio + a dedicated worker). Nothing is uploaded.
 
-## Layout
-
-```
-src/app/
-  app.component.*            top app bar (mat-toolbar + mat-menu), footer, ad slot
-  app.routes.ts              workspace, FAQ, privacy
-  core/
-    truetone-store.service   signal store: file, settings, progress, result
-  audio/                     FFT/STFT engine, presets, WAV encoder, worker
-  shared/                    custom components Material 3 does not provide
-    tru-logo/                project logo lockup (supplied artwork)
-    dropzone/                file dropzone
-    waveform-viewer/         canvas waveform
-    ad-banner/               AdSense slot (footer)
-    creator-support/         optional support-video placeholder
-    advanced-settings/       composite of official Material form controls
-  pages/
-    workspace/               Material stepper workflow
-    faq/  privacy/  not-found/
-```
-
-Custom components exist only where Material 3 has no equivalent (logo, dropzone, waveform, ad slots). Everything else uses official Material components: toolbar, menu, icon button, cards, chips, radio group, sliders, slide toggle, select, expansion panel, stepper, and progress bar. Colors, typography, shape, elevation, and state layers come from the M3 system tokens in `src/styles.scss`.
-
-Logo assets live in `public/assets/logo-full.svg` and `public/assets/logo-icon.svg`; the icon also serves as the favicon.
-
-## Run
-
-```bash
-npm install
-npm start        # ng serve
-npm run build    # output in dist/app/browser
-npm run typecheck
-npm run test:dsp
-```
-
-Deploy the contents of `dist/app/browser/` to the host root (`https://truetone.au`) with SPA fallback to `index.html` for `/faq` and `/privacy`. `ads.txt`, `robots.txt`, `sitemap.xml`, and `sw.js` are served from `public/`.
-
 ## Notes
 
 - Output is fixed at 16-bit PCM WAV.
