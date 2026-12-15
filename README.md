@@ -2,8 +2,6 @@
 
 AI music watermark remover for the browser. Drop in a downloaded AI song, choose a cleanup preset, watch it process locally, then download a 16-bit WAV.
 
-Built with **Angular 22**, **Angular Material 3** (`@angular/material` M3 theme tokens and components), **Material Symbols**, and **Roboto / Roboto Flex**.
-
 ## Workflow
 
 One linear Material stepper keeps the whole job in view:
